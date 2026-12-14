@@ -13,6 +13,8 @@ holds only this plugin:
 then:  python3 tools/make_promo_shots.py <dir>/screenshots/BlushAudio <photos dir>
 Needs Pillow.
 """
+import sys
+
 from PIL import Image, ImageFilter, ImageOps
 shots, bgdir = sys.argv[1], sys.argv[2]
 PH, M = 960, 90
