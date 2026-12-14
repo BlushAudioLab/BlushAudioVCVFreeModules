@@ -148,14 +148,14 @@
      transform="translate(0,-168.49998)"
      style="display:inline">
     <rect
-       style="display:inline;opacity:1;vector-effect:none;fill:#00659b;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.649358;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal"
+       style="display:inline;opacity:1;vector-effect:none;fill:#1c1c1a;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.649358;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal"
        id="rect420"
        width="30.48"
        height="128.5"
        x="5.9211732e-17"
        y="168.49997" />
     <path
-       style="fill:#ffffff;stroke-width:0.247591"
+       style="fill:#f2f1ed;stroke-width:0.247591"
        id="rect30896"
        width="8.5019999"
        height="8.5019999"
@@ -165,7 +165,7 @@
        inkscape:path-effect="#path-effect216"
        d="m 6.0722688,200.99213 h 5.7947242 a 1.2740121,1.2740121 45 0 1 1.274012,1.27401 v 5.85842 a 1.369563,1.369563 135 0 1 -1.369563,1.36957 H 6.0404185 a 1.4014133,1.4014133 45 0 1 -1.4014133,-1.40142 v -5.66732 a 1.4332636,1.4332636 135 0 1 1.4332636,-1.43326 z" />
     <path
-       style="fill:#ffffff;stroke-width:0.247591"
+       style="fill:#f2f1ed;stroke-width:0.247591"
        id="path416"
        width="8.5019999"
        height="8.5019999"
@@ -175,7 +175,7 @@
        inkscape:path-effect="#path-effect420"
        d="m 19.363935,200.99213 h 5.794724 a 1.2740121,1.2740121 45 0 1 1.274013,1.27401 v 5.85842 a 1.369563,1.369563 135 0 1 -1.369563,1.36957 h -5.731024 a 1.4014133,1.4014133 45 0 1 -1.401413,-1.40142 v -5.66732 a 1.4332636,1.4332636 135 0 1 1.433263,-1.43326 z" />
     <path
-       style="fill:#ffffff;stroke-width:0.247591"
+       style="fill:#f2f1ed;stroke-width:0.247591"
        id="path869"
        width="8.5019999"
        height="8.5019999"
@@ -185,7 +185,7 @@
        inkscape:path-effect="#path-effect873"
        d="m 6.0722688,271.95184 h 5.7947242 a 1.2740121,1.2740121 45 0 1 1.274012,1.27402 v 5.85842 a 1.369563,1.369563 135 0 1 -1.369563,1.36956 H 6.0404185 a 1.4014133,1.4014133 45 0 1 -1.4014133,-1.40141 v -5.66732 a 1.4332636,1.4332636 135 0 1 1.4332636,-1.43327 z" />
     <path
-       style="fill:#ffffff;stroke-width:0.247591"
+       style="fill:#f2f1ed;stroke-width:0.247591"
        id="path875"
        width="8.5019999"
        height="8.5019999"
@@ -195,7 +195,7 @@
        inkscape:path-effect="#path-effect879"
        d="m 6.0722688,271.95184 h 5.7947242 a 1.2740121,1.2740121 45 0 1 1.274012,1.27402 v 5.85842 a 1.369563,1.369563 135 0 1 -1.369563,1.36956 H 6.0404185 a 1.4014133,1.4014133 45 0 1 -1.4014133,-1.40141 v -5.66732 a 1.4332636,1.4332636 135 0 1 1.4332636,-1.43327 z" />
     <path
-       style="fill:#ffffff;stroke-width:0.247591"
+       style="fill:#f2f1ed;stroke-width:0.247591"
        id="path883"
        width="8.5019999"
        height="8.5019999"
@@ -205,28 +205,28 @@
        inkscape:path-effect="#path-effect887"
        d="m 19.363935,271.95184 h 5.794724 a 1.2740121,1.2740121 45 0 1 1.274013,1.27402 v 5.85842 a 1.369563,1.369563 135 0 1 -1.369563,1.36956 h -5.731024 a 1.4014133,1.4014133 45 0 1 -1.401413,-1.40141 v -5.66732 a 1.4332636,1.4332636 135 0 1 1.433263,-1.43327 z" />
     <rect
-       style="fill:#ff7522;stroke:#ff7522;stroke-width:0.23616;fill-opacity:1;stroke-opacity:1"
+       style="fill:#f2f1ed;stroke:#f2f1ed;stroke-width:0.23616;fill-opacity:1;stroke-opacity:1"
        id="rect1043"
        width="30.243839"
        height="0.60835814"
        x="0.11808014"
        y="170.61806" />
     <rect
-       style="fill:#ff7522;stroke:#ff7522;stroke-width:0.23616;fill-opacity:1;stroke-opacity:1"
+       style="fill:#f2f1ed;stroke:#f2f1ed;stroke-width:0.23616;fill-opacity:1;stroke-opacity:1"
        id="rect1391"
        width="30.243839"
        height="0.60835814"
        x="0.11808014"
        y="294.21805" />
     <rect
-       style="fill:#ffffff;stroke:#ffffff;stroke-width:0.109386"
+       style="fill:#f2f1ed;stroke:#f2f1ed;stroke-width:0.109386"
        id="rect5835"
        width="10.514614"
        height="0.19061348"
        x="16.924364"
        y="197.95856" />
     <rect
-       style="fill:#ffffff;stroke:#ffffff;stroke-width:0.1113"
+       style="fill:#f2f1ed;stroke:#f2f1ed;stroke-width:0.1113"
        id="rect5977"
        width="10.9847"
        height="0.18889695"
@@ -245,35 +245,35 @@
        transform="matrix(1.1317944,0,0,1.1317944,-2.0085494,-6.8513097)">
       <path
          d="m 10.859117,56.001761 q 0.07938,0 0.135819,0.05644 0.05821,0.05644 0.05821,0.137583 v 0.776112 H 10.72859 v -0.322792 h -0.51682 v 0.322792 H 9.8889774 v -0.776112 q 0,-0.08114 0.056444,-0.137583 0.056444,-0.05644 0.1375836,-0.05644 z m -0.130528,0.388056 v -0.128764 h -0.51682 v 0.128764 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25748" />
       <path
          d="m 12.470927,56.001761 v 0.776112 q 0,0.08114 -0.05645,0.137583 -0.05644,0.05645 -0.137583,0.05645 h -0.165806 l -0.481542,-0.601487 v 0.601487 h -0.322792 v -0.776112 q 0,-0.08114 0.05645,-0.137583 0.05644,-0.05644 0.137583,-0.05644 h 0.165806 l 0.481542,0.601487 v -0.601487 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25750" />
       <path
          d="m 13.689389,56.001761 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137583 v 0.582084 q 0,0.08114 -0.05645,0.137583 -0.05644,0.05645 -0.137583,0.05645 h -0.97014 v -0.97014 z m -0.128764,0.710848 v -0.451556 h -0.518584 v 0.451556 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25752" />
       <path
          d="m 14.98017,55.999998 -0.560917,0.971903 h -0.324555 l 0.560917,-0.971903 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25754" />
       <path
          d="m 16.353551,56.001761 v 0.776112 q 0,0.08114 -0.05644,0.137583 -0.05644,0.05645 -0.137583,0.05645 H 15.993722 L 15.51218,56.370419 v 0.601487 h -0.322792 v -0.776112 q 0,-0.08114 0.05645,-0.137583 0.05644,-0.05644 0.137583,-0.05644 h 0.165806 l 0.481542,0.601487 v -0.601487 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25756" />
       <path
          d="m 17.566722,56.001761 q 0.07938,0 0.135819,0.05644 0.05821,0.05644 0.05821,0.137583 v 0.776112 h -0.324556 v -0.322792 h -0.51682 v 0.322792 h -0.322792 v -0.776112 q 0,-0.08114 0.05645,-0.137583 0.05644,-0.05644 0.137583,-0.05644 z m -0.130528,0.388056 v -0.128764 h -0.51682 v 0.128764 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25758" />
       <path
          d="m 19.178532,56.001761 v 0.776112 q 0,0.08114 -0.05645,0.137583 -0.05644,0.05645 -0.137583,0.05645 h -0.165806 l -0.481542,-0.601487 v 0.601487 h -0.322792 v -0.776112 q 0,-0.08114 0.05645,-0.137583 0.05644,-0.05644 0.137583,-0.05644 h 0.165806 l 0.481542,0.601487 v -0.601487 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25760" />
       <path
          d="m 20.396994,56.001761 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137583 v 0.582084 q 0,0.08114 -0.05645,0.137583 -0.05644,0.05645 -0.137583,0.05645 h -0.97014 v -0.97014 z m -0.128764,0.710848 v -0.451556 h -0.518584 v 0.451556 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25762" />
     </g>
     <path
@@ -281,11 +281,11 @@
        id="gge1502"
        stroke="none"
        layerid="3"
-       style="display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.222249;stroke-linecap:round;stroke-linejoin:round;shape-rendering:crispEdges" />
+       style="display:inline;fill:#f2f1ed;fill-opacity:1;stroke:none;stroke-width:0.222249;stroke-linecap:round;stroke-linejoin:round;shape-rendering:crispEdges" />
     <g
        aria-label="Logician"
        id="text850"
-       style="font-size:3.52778px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';display:inline;fill:#ffffff;stroke-width:0.264583"
+       style="font-size:3.52778px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';display:inline;fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.90915182,0,0,0.90915182,1.0674941,-148.52963)">
       <path
          d="m 8.7051357,173.35846 v 0.51858 H 6.764858 q -0.1622778,0 -0.2751667,-0.11288 -0.1128888,-0.11289 -0.1128888,-0.27517 v -1.55222 h 0.6455833 v 1.42169 z"
@@ -323,7 +323,7 @@
     <g
        aria-label="Input 1A"
        id="text9066"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';display:inline;fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';display:inline;fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.8098716,0,0,0.8098716,-1.0856903,-143.92646)">
       <path
          d="m 6.4029019,194.61938 v -1.35819 h 0.4543777 v 1.35819 z"
@@ -357,7 +357,7 @@
     <g
        aria-label="Input 1B"
        id="text15010"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.80989664,0,0,0.80989664,4.2168107,2.4005825)">
       <path
          d="m 16.263253,13.985973 v -1.358192 h 0.454377 v 1.358192 z"
@@ -384,7 +384,7 @@
     <g
        aria-label="Output 1"
        id="text22428"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.80990022,0,0,0.80990022,1.6899879,5.7201583)">
       <path
          d="M 3.5092114,31.085479 V 30.453302 H 2.783196 v 0.632177 z m 0.1802691,-0.995185 q 0.1135942,0 0.1926163,0.07902 0.079022,0.07902 0.079022,0.192617 v 0.814915 q 0,0.113594 -0.079022,0.192616 -0.079022,0.07902 -0.1926163,0.07902 H 2.6029269 q -0.1135942,0 -0.1926163,-0.07902 -0.079022,-0.07902 -0.079022,-0.192616 v -0.814915 q 0,-0.113595 0.079022,-0.192617 0.079022,-0.07902 0.1926163,-0.07902 z"
@@ -411,7 +411,7 @@
     <g
        aria-label="Input 2A"
        id="text24828"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.80990022,0,0,0.80990022,1.6899888,15.880209)">
       <path
          d="m 2.6666114,84.894371 v -1.358192 h 0.454377 v 1.358192 z"
@@ -438,7 +438,7 @@
     <g
        aria-label="Input 2B"
        id="text27816"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.80989664,0,0,0.80989664,4.2168115,15.880507)">
       <path
          d="m 15.954573,84.894371 v -1.358192 h 0.454377 v 1.358192 z"
@@ -465,7 +465,7 @@
     <g
        aria-label="Output 2"
        id="text28832"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.80990141,0,0,0.80990141,1.6899765,19.19971)">
       <path
          d="M 3.2178174,101.99388 V 101.3617 H 2.491802 v 0.63218 z m 0.1802691,-0.99518 q 0.1135942,0 0.1926163,0.079 0.079022,0.079 0.079022,0.19261 v 0.81492 q 0,0.11359 -0.079022,0.19262 -0.079022,0.079 -0.1926163,0.079 H 2.3115329 q -0.1135942,0 -0.1926163,-0.079 -0.079022,-0.079 -0.079022,-0.19262 v -0.81492 q 0,-0.11359 0.079022,-0.19261 0.079022,-0.079 0.1926163,-0.079 z"
@@ -496,27 +496,27 @@
        transform="matrix(1.1318002,0,0,1.1318002,-2.0086347,-6.3983946)">
       <path
          d="m 12.145489,61.588612 v -0.451555 h -0.518584 v 0.451555 z m 0.128764,-0.710847 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137584 v 0.582083 q 0,0.08114 -0.05645,0.137584 -0.05644,0.05644 -0.137583,0.05644 h -0.776112 q -0.08114,0 -0.137583,-0.05644 -0.05645,-0.05645 -0.05645,-0.137584 v -0.582083 q 0,-0.08114 0.05645,-0.137584 0.05644,-0.05644 0.137583,-0.05644 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25765" />
       <path
          d="m 13.686743,60.877765 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137584 v 0.259291 q 0,0.07938 -0.05645,0.137584 -0.05644,0.05644 -0.137583,0.05644 h -0.07585 l 0.269875,0.322792 h -0.336903 l -0.271639,-0.322792 h -0.232834 v 0.322792 H 12.7166 v -0.970139 z m -0.128764,0.388055 v -0.128763 h -0.518584 v 0.128763 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25767" />
       <path
          d="m 14.977525,60.876001 -0.560917,0.971903 h -0.324556 l 0.560917,-0.971903 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25769" />
       <path
          d="m 16.350906,60.877765 v 0.776111 q 0,0.08114 -0.05644,0.137584 -0.05645,0.05644 -0.137584,0.05644 h -0.16581 L 15.50953,61.246418 v 0.601486 h -0.322791 v -0.776111 q 0,-0.08114 0.05644,-0.137584 0.05645,-0.05644 0.137583,-0.05644 h 0.165806 l 0.481542,0.601486 v -0.601486 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25771" />
       <path
          d="M 17.440604,61.588612 V 61.137057 H 16.92202 v 0.451555 z m 0.128764,-0.710847 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137584 v 0.582083 q 0,0.08114 -0.05645,0.137584 -0.05644,0.05644 -0.137583,0.05644 h -0.776112 q -0.08114,0 -0.137583,-0.05644 -0.05645,-0.05645 -0.05645,-0.137584 v -0.582083 q 0,-0.08114 0.05645,-0.137584 0.05644,-0.05644 0.137583,-0.05644 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25773" />
       <path
          d="m 18.981858,60.877765 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137584 v 0.259291 q 0,0.07938 -0.05645,0.137584 -0.05644,0.05644 -0.137583,0.05644 h -0.07585 l 0.269875,0.322792 h -0.3369 L 18.567344,61.525112 H 18.33451 v 0.322792 H 18.011718 V 60.877765 Z M 18.853094,61.26582 V 61.137057 H 18.33451 v 0.128763 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25775" />
     </g>
     <g
@@ -526,35 +526,35 @@
        transform="matrix(1.131799,0,0,1.131799,-2.0086201,-5.9450623)">
       <path
          d="m 10.681846,66.23883 0.377473,0.48507 H 10.650096 L 10.477235,66.50165 10.304374,66.7239 H 9.8951515 L 10.272624,66.23883 9.8951515,65.75376 h 0.4092225 l 0.172861,0.22225 0.172861,-0.22225 h 0.409223 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25778" />
       <path
          d="m 12.141961,66.464608 v -0.451556 h -0.518583 v 0.451556 z m 0.128764,-0.710848 q 0.08114,0 0.137584,0.05644 0.05644,0.05644 0.05644,0.137583 v 0.582084 q 0,0.08114 -0.05644,0.137583 -0.05644,0.05644 -0.137584,0.05644 h -0.776111 q -0.08114,0 -0.137584,-0.05644 -0.05644,-0.05644 -0.05644,-0.137583 v -0.582084 q 0,-0.08114 0.05644,-0.137583 0.05645,-0.05644 0.137584,-0.05644 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25780" />
       <path
          d="m 13.683215,65.75376 q 0.08114,0 0.137584,0.05644 0.05644,0.05644 0.05644,0.137583 v 0.259292 q 0,0.07937 -0.05644,0.137583 -0.05644,0.05644 -0.137584,0.05644 h -0.07585 L 13.877243,66.7239 H 13.54034 L 13.268701,66.401108 H 13.035868 V 66.7239 h -0.322792 v -0.97014 z m -0.128763,0.388056 v -0.128764 h -0.518584 v 0.128764 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25782" />
       <path
          d="M 14.973997,65.751996 14.41308,66.7239 h -0.324556 l 0.560917,-0.971904 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25784" />
       <path
          d="m 15.976961,66.23883 0.377473,0.48507 H 15.945211 L 15.77235,66.50165 15.599489,66.7239 h -0.409223 l 0.377473,-0.48507 -0.377473,-0.48507 h 0.409223 l 0.172861,0.22225 0.172861,-0.22225 h 0.409223 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25786" />
       <path
          d="m 17.759868,65.75376 v 0.776112 q 0,0.08114 -0.05644,0.137583 -0.05644,0.05644 -0.137584,0.05644 H 17.400035 L 16.918493,66.122413 V 66.7239 h -0.322792 v -0.776112 q 0,-0.08114 0.05644,-0.137583 0.05645,-0.05644 0.137584,-0.05644 h 0.165805 l 0.481542,0.601487 V 65.75376 Z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25788" />
       <path
          d="m 18.849567,66.464608 v -0.451556 h -0.518584 v 0.451556 z m 0.128764,-0.710848 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137583 v 0.582084 q 0,0.08114 -0.05645,0.137583 -0.05644,0.05644 -0.137583,0.05644 h -0.776112 q -0.08114,0 -0.137583,-0.05644 -0.05645,-0.05644 -0.05645,-0.137583 v -0.582084 q 0,-0.08114 0.05645,-0.137583 0.05644,-0.05644 0.137583,-0.05644 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25790" />
       <path
          d="m 20.390821,65.75376 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137583 v 0.259292 q 0,0.07937 -0.05645,0.137583 -0.05644,0.05644 -0.137583,0.05644 h -0.07585 l 0.269876,0.322792 h -0.336903 l -0.27164,-0.322792 H 19.743473 V 66.7239 h -0.322792 v -0.97014 z m -0.128764,0.388056 v -0.128764 h -0.518584 v 0.128764 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25792" />
     </g>
     <g
@@ -564,41 +564,41 @@
        transform="matrix(1.1318002,0,0,1.1318002,-2.0086348,-5.4918881)">
       <path
          d="m 11.059319,70.62976 v 0.776111 q 0,0.08114 -0.05645,0.137584 -0.05644,0.05644 -0.137583,0.05644 H 10.69948 l -0.481542,-0.601486 v 0.601486 H 9.8951512 v -0.776111 q 0,-0.08114 0.056444,-0.137584 0.056444,-0.05644 0.1375838,-0.05644 h 0.165806 l 0.481542,0.601486 V 70.62976 Z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25795" />
       <path
          d="m 12.149017,71.340607 v -0.451555 h -0.518584 v 0.451555 z m 0.128764,-0.710847 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137584 v 0.582083 q 0,0.08114 -0.05645,0.137584 -0.05644,0.05644 -0.137583,0.05644 h -0.776112 q -0.08114,0 -0.137583,-0.05644 -0.05645,-0.05644 -0.05645,-0.137584 v -0.582083 q 0,-0.08114 0.05645,-0.137584 0.05644,-0.05644 0.137583,-0.05644 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25797" />
       <path
          d="m 13.896646,70.62976 v 0.259292 h -0.42157 v 0.710847 H 13.152284 V 70.889052 H 12.732478 V 70.62976 Z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25799" />
       <path
          d="m 14.981052,70.627996 -0.560917,0.971903 H 14.09558 l 0.560917,-0.971903 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25801" />
       <path
          d="m 16.366781,70.62976 v 0.259292 h -0.42157 v 0.710847 H 15.622419 V 70.889052 H 15.202613 V 70.62976 Z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25803" />
       <path
          d="m 17.766924,70.62976 v 0.970139 h -0.322792 v -0.356305 h -0.518584 v 0.356305 H 16.602756 V 70.62976 h 0.322792 v 0.356306 h 0.518584 V 70.62976 Z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25805" />
       <path
          d="m 18.985386,70.62976 q 0.08114,0 0.137583,0.05644 0.05645,0.05644 0.05645,0.137584 v 0.259292 q 0,0.07937 -0.05645,0.137583 -0.05644,0.05644 -0.137583,0.05644 h -0.07585 l 0.269875,0.322792 h -0.336903 l -0.271639,-0.322792 h -0.232834 v 0.322792 H 18.015246 V 70.62976 Z m -0.128764,0.388056 v -0.128764 h -0.518584 v 0.128764 z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25807" />
       <path
          d="m 20.584848,70.62976 v 0.776111 q 0,0.08114 -0.05644,0.137584 -0.05645,0.05644 -0.137584,0.05644 h -0.776111 q -0.08114,0 -0.137584,-0.05644 -0.05644,-0.05644 -0.05644,-0.137584 V 70.62976 h 0.322792 v 0.710847 h 0.518583 V 70.62976 Z"
-         style="fill:#ffffff"
+         style="fill:#f2f1ed"
          id="path25809" />
     </g>
     <g
        aria-label="Output 1"
        id="g5811"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.80990022,0,0,0.80990022,14.981654,5.7201583)">
       <path
          d="M 3.5092114,31.085479 V 30.453302 H 2.783196 v 0.632177 z m 0.1802691,-0.995185 q 0.1135942,0 0.1926163,0.07902 0.079022,0.07902 0.079022,0.192617 v 0.814915 q 0,0.113594 -0.079022,0.192616 -0.079022,0.07902 -0.1926163,0.07902 H 2.6029269 q -0.1135942,0 -0.1926163,-0.07902 -0.079022,-0.07902 -0.079022,-0.192616 v -0.814915 q 0,-0.113595 0.079022,-0.192617 0.079022,-0.07902 0.1926163,-0.07902 z"
@@ -625,7 +625,7 @@
     <g
        aria-label="Output 2"
        id="g5975"
-       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#ffffff;stroke-width:0.264583"
+       style="font-size:2.46944px;line-height:1.25;font-family:Excluded;-inkscape-font-specification:'Excluded, Normal';fill:#f2f1ed;stroke-width:0.264583"
        transform="matrix(0.80990141,0,0,0.80990141,14.981643,19.19971)">
       <path
          d="M 3.2178174,101.99388 V 101.3617 H 2.491802 v 0.63218 z m 0.1802691,-0.99518 q 0.1135942,0 0.1926163,0.079 0.079022,0.079 0.079022,0.19261 v 0.81492 q 0,0.11359 -0.079022,0.19262 -0.079022,0.079 -0.1926163,0.079 H 2.3115329 q -0.1135942,0 -0.1926163,-0.079 -0.079022,-0.079 -0.079022,-0.19262 v -0.81492 q 0,-0.11359 0.079022,-0.19261 0.079022,-0.079 0.1926163,-0.079 z"
