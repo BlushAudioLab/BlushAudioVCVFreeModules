@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate res/StepTone.svg (10 HP) in the Blush panel style.
+"""Generate res/StepTone.svg (10 HP) in the Blush panel style, plus the
+cream-cap knob artwork (res/BlushKnob*.svg).
 
 Text is converted to paths, because Rack does not render SVG <text>.
 Needs fontTools (pip install fonttools) and the Excluded font used on all
@@ -9,6 +10,7 @@ Blush panels (not in this repo; pass its path).
 
 Widget positions must match src/StepTone.cpp.
 """
+import math
 import re
 import sys
 from pathlib import Path
@@ -70,9 +72,22 @@ for sy in (2.118, 125.718):
 label(NAME, W / 2, 10.0, 3.53)
 label(SUBTITLE, W / 2, 14.2, 1.55)
 
-# Knobs
-label("PITCH", 13.0, 21.6)
-label("WIDTH", 37.8, 21.6)
+# Knobs, with a printed scale (11 ticks over +/-150 degrees, the knob's travel)
+label("PITCH", 13.0, 19.6)
+label("WIDTH", 37.8, 19.6)
+
+
+def knob_scale(cx, cy, r1=7.0, r2=8.0, n=11):
+    for i in range(n):
+        a = math.radians(-150 + 300 * i / (n - 1))
+        rr = r2 + (0.5 if i in (0, n - 1, (n - 1) // 2) else 0)
+        parts.append(f'<path stroke="{PAPER}" stroke-width="0.25" stroke-linecap="round" fill="none" '
+                     f'd="M{cx + r1 * math.sin(a):.3f} {cy - r1 * math.cos(a):.3f} '
+                     f'L{cx + rr * math.sin(a):.3f} {cy - rr * math.cos(a):.3f}"/>')
+
+
+knob_scale(13.0, 30.0)
+knob_scale(37.8, 30.0)
 # Attenuverters and CV jacks
 for x0 in (7.5, 32.3):
     label("AMT", x0, 42.0, 1.8)
@@ -107,3 +122,27 @@ svg = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
        f'viewBox="0 0 {W} {H}">\n' + "\n".join(parts) + "\n</svg>\n")
 (ROOT / "res" / "StepTone.svg").write_text(svg)
 print("wrote res/StepTone.svg")
+
+
+# Cream-cap knobs: a static base (_bg) and a rotating pointer, same size.
+def write_knob(name, d):
+    r = d / 2
+    head = (f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" '
+            f'width="{d}mm" height="{d}mm" viewBox="0 0 {d} {d}">\n')
+    bg = (head +
+          '<defs><radialGradient id="cap" cx="0.4" cy="0.35" r="0.75">'
+          '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdbd5"/>'
+          '</radialGradient></defs>\n'
+          f'<circle cx="{r}" cy="{r}" r="{r}" fill="#bdbcb6"/>\n'
+          f'<circle cx="{r}" cy="{r}" r="{r * 0.86:.3f}" fill="url(#cap)" stroke="#a9a8a2" stroke-width="{d * 0.0125:.3f}"/>\n'
+          '</svg>\n')
+    fg = (head +
+          f'<rect x="{r - r * 0.055:.3f}" y="{r - r * 0.98:.3f}" width="{r * 0.11:.3f}" '
+          f'height="{r * 0.5:.3f}" rx="{r * 0.05:.3f}" fill="{GREY}"/>\n</svg>\n')
+    (ROOT / "res" / f"{name}_bg.svg").write_text(bg)
+    (ROOT / "res" / f"{name}.svg").write_text(fg)
+    print(f"wrote res/{name}.svg and res/{name}_bg.svg")
+
+
+write_knob("BlushKnobLarge", 12.2)
+write_knob("BlushKnobSmall", 6.2)

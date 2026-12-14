@@ -195,6 +195,21 @@ struct TPaperLight : TBase {
 	}
 };
 
+// Cream-cap knobs (artwork from tools/make_steptone_panel.py)
+struct BlushKnobLarge : RoundKnob {
+	BlushKnobLarge() {
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobLarge.svg")));
+		bg->setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobLarge_bg.svg")));
+	}
+};
+
+struct BlushKnobSmall : RoundKnob {
+	BlushKnobSmall() {
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobSmall.svg")));
+		bg->setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobSmall_bg.svg")));
+	}
+};
+
 struct StepToneWidget : ModuleWidget {
 	StepToneWidget(StepTone* module) {
 		setModule(module);
@@ -206,10 +221,10 @@ struct StepToneWidget : ModuleWidget {
 		addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
 		// Positions in mm; keep in step with tools/make_steptone_panel.py
-		addParam(createParamCentered<RoundLargeBlackKnob>(mm2px(Vec(13.0, 30.0)), module, StepTone::PITCH_PARAM));
-		addParam(createParamCentered<RoundLargeBlackKnob>(mm2px(Vec(37.8, 30.0)), module, StepTone::WIDTH_PARAM));
-		addParam(createParamCentered<Trimpot>(mm2px(Vec(7.5, 47.0)), module, StepTone::PITCH_CV_PARAM));
-		addParam(createParamCentered<Trimpot>(mm2px(Vec(32.3, 47.0)), module, StepTone::WIDTH_CV_PARAM));
+		addParam(createParamCentered<BlushKnobLarge>(mm2px(Vec(13.0, 30.0)), module, StepTone::PITCH_PARAM));
+		addParam(createParamCentered<BlushKnobLarge>(mm2px(Vec(37.8, 30.0)), module, StepTone::WIDTH_PARAM));
+		addParam(createParamCentered<BlushKnobSmall>(mm2px(Vec(7.5, 47.0)), module, StepTone::PITCH_CV_PARAM));
+		addParam(createParamCentered<BlushKnobSmall>(mm2px(Vec(32.3, 47.0)), module, StepTone::WIDTH_CV_PARAM));
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(18.5, 47.0)), module, StepTone::PITCH_CV_INPUT));
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(43.3, 47.0)), module, StepTone::WIDTH_CV_INPUT));
 
