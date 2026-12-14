@@ -14,11 +14,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 PALETTES = [
-    [(214, 48, 32), (242, 168, 40), (30, 60, 140), (240, 220, 160)],   # red/amber/blue
-    [(30, 120, 70), (200, 200, 60), (120, 30, 90), (240, 120, 40)],    # green/yellow/magenta
-    [(20, 90, 160), (230, 80, 120), (250, 210, 90), (60, 20, 40)],     # blue/pink/gold
-    [(180, 30, 20), (90, 20, 10), (240, 200, 120), (40, 110, 120)],    # deep red/teal
-    [(240, 140, 30), (120, 40, 150), (30, 150, 160), (250, 240, 200)], # orange/violet/cyan
+    [(255, 40, 140), (255, 140, 0), (40, 0, 120), (255, 240, 60)],     # hot pink/neon orange
+    [(60, 255, 90), (0, 200, 255), (120, 0, 200), (240, 255, 40)],     # acid green/cyan/UV
+    [(0, 220, 255), (255, 30, 180), (30, 10, 110), (200, 255, 0)],     # cyan/magenta/lime
+    [(255, 60, 30), (255, 0, 120), (20, 0, 60), (255, 200, 0)],        # neon red/pink/amber
+    [(160, 0, 255), (0, 255, 170), (255, 60, 200), (20, 20, 90)],      # UV violet/mint/pink
 ]
 
 def film_bg(w, h, seed):
@@ -26,7 +26,7 @@ def film_bg(w, h, seed):
     pal = PALETTES[seed % len(PALETTES)]
     img = Image.new("RGB", (w, h), tuple(int(c * 0.25) for c in pal[3 if seed % 2 else 0]))
     # Dye blotches at several scales, screened together
-    for scale, count, blur in ((0.5, 10, 60), (0.25, 40, 26), (0.08, 160, 7)):
+    for scale, count, blur in ((0.5, 10, 40), (0.25, 40, 15), (0.08, 160, 3.5)):
         layer = Image.new("RGB", (w, h), (0, 0, 0))
         d = ImageDraw.Draw(layer)
         for _ in range(count):
@@ -75,15 +75,19 @@ def film_bg(w, h, seed):
     s = (np.asarray(sc).astype(np.float32)[..., None] - 128) / 128
     a = a + s * 110
     # Soften everything before the grain
-    a = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)
+    a = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32)
     # Haze: bloom plus a soft, uneven milky veil
     img8 = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     bloom = np.asarray(img8.filter(ImageFilter.GaussianBlur(40))).astype(np.float32)
-    a = 255 - (255 - a) * (255 - 0.45 * bloom) / 255
+    a = 255 - (255 - a) * (255 - 0.35 * bloom) / 255
     veil = np.asarray(Image.fromarray(rng.uniform(0, 255, (max(h // 64, 2), max(w // 64, 2))).astype(np.uint8))
                       .resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(30))).astype(np.float32)[..., None] / 255
-    haze = 0.18 + 0.22 * veil
+    haze = 0.06 + 0.10 * veil
     a = a * (1 - haze) + np.array([246, 240, 232], np.float32) * haze
+    # Darker overall, with the fluorescent colour pushed
+    a = 0.88 * 255 * (a / 255) ** 1.9
+    mean = a.mean(axis=2, keepdims=True)
+    a = mean + (a - mean) * 1.45
     # Grain
     a += rng.normal(0, 5, (h, w, 1))
     a = np.clip(a, 0, 255).astype(np.uint8)
