@@ -47,6 +47,17 @@
         "Sample and hold",
         "Random"
       ]
+    },
+    {
+      "slug": "StepTone",
+      "name": "Step Tone",
+      "description": "Stepped tone generator after Forrest Mims's two-555 circuit, with 1V/oct, held or edge triggering and a divide readout",
+      "tags": [
+        "Oscillator",
+        "Synth voice",
+        "Hardware clone",
+        "Polyphonic"
+      ]
     }
   ]
 }
