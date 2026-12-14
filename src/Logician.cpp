@@ -36,271 +36,92 @@ struct Logician : Module {
 		LIGHTS_LEN
 	};
 
+	// Gate input switching at 5 V: high at 5 V or more (so 0/5 V gates count),
+	// low again at 4.9 V or less. 4.99 allows for float rounding of a 5 V gate.
+	struct GateIn {
+		bool high = false;
+		bool process(float v) {
+			if (high) {
+				if (v <= 4.9f)
+					high = false;
+			}
+			else if (v >= 4.99f) {
+				high = true;
+			}
+			return high;
+		}
+	};
+	GateIn gateIn[INPUTS_LEN];
+
 	Logician() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
-		configParam(MODE_SWITCH1, 0.0f,2.0f,0.0f,"Mode","",0.0f,1.0f,1.0f);
-		configParam(MODE_SWITCH2, 0.0f,2.0f,0.0f,"Mode","",0.0f,1.0f,1.0f);
+		const std::vector<std::string> modes = {"AND / NAND", "OR / NOR", "XOR / XNOR"};
+		configSwitch(MODE_SWITCH1, 0.f, 2.f, 0.f, "Mode 1", modes);
+		configSwitch(MODE_SWITCH2, 0.f, 2.f, 0.f, "Mode 2", modes);
 		configInput(INPUT1A_INPUT, "Input 1A");
-		configInput(INPUT1B_INPUT, "Input 1B");
+		configInput(INPUT1B_INPUT, "Input 1B (unpatched: NOT/THRU)");
 		configInput(INPUT2A_INPUT, "Input 2A");
-		configInput(INPUT2B_INPUT, "Input 2B");
+		configInput(INPUT2B_INPUT, "Input 2B (unpatched: NOT/THRU)");
 		configOutput(OUTPUT1_OUTPUT, "Output 1");
 		configOutput(OUTPUT2_OUTPUT, "Output 2");
-		configOutput(INVOUTPUT1_OUTPUT, "Output 1 Inverted");
-		configOutput(INVOUTPUT2_OUTPUT, "Output 2 Inverted");
-		configLight(OUTPUT1HIGHGREEN_LIGHT, "Output 1 High");
-		configLight(OUTPUT2HIGHRED_LIGHT, "Output 2 High");
+		configOutput(INVOUTPUT1_OUTPUT, "Output 1 inverted");
+		configOutput(INVOUTPUT2_OUTPUT, "Output 2 inverted");
+		configLight(OUTPUT1HIGHGREEN_LIGHT, "Output 1");
+		configLight(OUTPUT2HIGHGREEN_LIGHT, "Output 2");
+		configLight(AND_LIGHT1_LIGHT, "AND/NAND 1");
+		configLight(OR_LIGHT1_LIGHT, "OR/NOR 1");
+		configLight(XOR_LIGHT1_LIGHT, "XOR/XNOR 1");
+		configLight(NOT_LIGHT1_LIGHT, "NOT/THRU 1");
+		configLight(AND_LIGHT2_LIGHT, "AND/NAND 2");
+		configLight(OR_LIGHT2_LIGHT, "OR/NOR 2");
+		configLight(XOR_LIGHT2_LIGHT, "XOR/XNOR 2");
+		configLight(NOT_LIGHT2_LIGHT, "NOT/THRU 2");
+	}
+
+	// One gate unit. A unpatched: everything off and both outputs 0 V.
+	// B unpatched: NOT (output = not A, inverted output = A).
+	void processUnit(int mode, int inA, int inB, int out, int invOut, int outLight, int modeLight0) {
+		bool a = gateIn[inA].process(inputs[inA].getVoltage());
+		bool b = gateIn[inB].process(inputs[inB].getVoltage());
+		bool aConnected = inputs[inA].isConnected();
+		bool bConnected = inputs[inB].isConnected();
+
+		int activeLight = -1; // 0 AND, 1 OR, 2 XOR, 3 NOT
+		if (!aConnected) {
+			outputs[out].setVoltage(0.f);
+			outputs[invOut].setVoltage(0.f);
+			lights[outLight + 0].setBrightness(0.f);
+			lights[outLight + 1].setBrightness(0.f);
+		}
+		else {
+			bool result;
+			if (!bConnected) {
+				result = !a;
+				activeLight = 3;
+			}
+			else {
+				switch (mode) {
+					default:
+					case 0: result = a && b; break;
+					case 1: result = a || b; break;
+					case 2: result = a != b; break;
+				}
+				activeLight = mode;
+			}
+			outputs[out].setVoltage(result ? 10.f : 0.f);
+			outputs[invOut].setVoltage(result ? 0.f : 10.f);
+			lights[outLight + 0].setBrightness(result ? 1.f : 0.f);
+			lights[outLight + 1].setBrightness(result ? 0.f : 1.f);
+		}
+		for (int i = 0; i < 4; i++)
+			lights[modeLight0 + i].setBrightness(i == activeLight ? 1.f : 0.f);
 	}
 
 	void process(const ProcessArgs& args) override {
-
-		// get the mode from the first switch
-		int modeA = params[MODE_SWITCH1].getValue() + 1;
-		//get the mode from the second switch
-		int modeB = params[MODE_SWITCH2].getValue() + 1;
-
-		float input1a = inputs[INPUT1A_INPUT].getVoltage();
-		float input1b = inputs[INPUT1B_INPUT].getVoltage();
-		float input2a = inputs[INPUT2A_INPUT].getVoltage();
-		float input2b = inputs[INPUT2B_INPUT].getVoltage();
-		
-		float comparator1 = 5.0f;
-		float comparator2 = 5.0f;
-		float hysterisisAmount = 0.1f;
-		float hysterisisHigh1 = 5.0f + hysterisisAmount;
-		float hysterisisLow1 = 5.0f - hysterisisAmount;
-		float hysterisisHigh2 = 5.0f + hysterisisAmount;
-		float hysterisisLow2 = 5.0f - hysterisisAmount;
-
-		const bool low1a = ((input1a <= comparator1) && (input1a <= hysterisisLow1) && (input1a <= hysterisisHigh1));
-		const bool high1a = ((input1a >= comparator1) && (input1a >= hysterisisLow1) && (input1a >= hysterisisHigh1));
-		const bool low1b = ((input1b <= comparator1) && (input1b <= hysterisisLow1) && (input1b <= hysterisisHigh1));
-		const bool high1b = ((input1b >= comparator1) && (input1b >= hysterisisLow1) && (input1b >= hysterisisHigh1));
-		const bool low2a = ((input2a <= comparator2) && (input2a <= hysterisisLow2) && (input2a <= hysterisisHigh2));
-		const bool high2a = ((input2a >= comparator2) && (input2a >= hysterisisLow2) && (input2a >= hysterisisHigh2));
-		const bool low2b = ((input2b <= comparator2) && (input2b <= hysterisisLow2) && (input2b <= hysterisisHigh2));
-		const bool high2b = ((input2b >= comparator2) && (input2b >= hysterisisLow2) && (input2b >= hysterisisHigh2));
-
-//Logic Gate 1
-		//All low if nothing connected 
-		if (!(inputs[INPUT1A_INPUT].isConnected())){
-		lights[AND_LIGHT1_LIGHT].setBrightness(0.0f);
-		lights[OR_LIGHT1_LIGHT].setBrightness(0.0f);
-		lights[XOR_LIGHT1_LIGHT].setBrightness(0.0f);
-		lights[NOT_LIGHT1_LIGHT].setBrightness(0.0f);
-				//set output voltage to 0
-				outputs[OUTPUT1_OUTPUT].setVoltage(0.0f);
-				outputs[INVOUTPUT1_OUTPUT].setVoltage(0.0f);
-				//set LED Low
-				lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(0.0f);	
-				lights[OUTPUT1HIGHRED_LIGHT].setBrightness(0.0f);
-		}
-		else{
-			
-			if(!inputs[INPUT1B_INPUT].isConnected()){ //NOT1
-				lights[AND_LIGHT1_LIGHT].setBrightness(0.0f);
-				lights[OR_LIGHT1_LIGHT].setBrightness(0.0f);
-				lights[XOR_LIGHT1_LIGHT].setBrightness(0.0f);
-				lights[NOT_LIGHT1_LIGHT].setBrightness(1.0f);
-				if ((input1a = low1a)){
-					//set output voltage to high (10V)
-					outputs[OUTPUT1_OUTPUT].setVoltage(10.0f);
-					outputs[INVOUTPUT1_OUTPUT].setVoltage(0.0f);
-					//set LED High
-					lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(1.0f);
-					lights[OUTPUT1HIGHRED_LIGHT].setBrightness(0.0f);
-				}
-				else if((input1a = high1a)){
-					//set output voltage to 0
-					outputs[OUTPUT1_OUTPUT].setVoltage(0.0f);
-					outputs[INVOUTPUT1_OUTPUT].setVoltage(10.0f);
-					//set LED Low
-					lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(0.0f);
-					lights[OUTPUT1HIGHRED_LIGHT].setBrightness(1.0f);
-				}
-			}
-			else{
-				switch(modeA){
-					case 1: //AND1
-						lights[AND_LIGHT1_LIGHT].setBrightness(1.0f);
-						lights[OR_LIGHT1_LIGHT].setBrightness(0.0f);
-						lights[XOR_LIGHT1_LIGHT].setBrightness(0.0f);
-						lights[NOT_LIGHT1_LIGHT].setBrightness(0.0f);
-						if ((input1a = (high1a) && (input1b = (high1b)))){
-							//set output voltage to high (10V)
-							outputs[OUTPUT1_OUTPUT].setVoltage(10.0f);
-							outputs[INVOUTPUT1_OUTPUT].setVoltage(0.0f);
-							//set LED High
-							lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(1.0f);
-							lights[OUTPUT1HIGHRED_LIGHT].setBrightness(0.0f);				
-						}
-						else if((input1a = (low1a) || (input1b = (low1b)))){
-							//set output voltage to 0
-							outputs[OUTPUT1_OUTPUT].setVoltage(0.0f);
-							outputs[INVOUTPUT1_OUTPUT].setVoltage(10.0f);
-							//set LED Low
-							lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(0.0f);
-							lights[OUTPUT1HIGHRED_LIGHT].setBrightness(1.0f);
-						}
-					break;
-					case 2: //OR1
-						lights[AND_LIGHT1_LIGHT].setBrightness(0.0f);
-						lights[OR_LIGHT1_LIGHT].setBrightness(1.0f);
-						lights[XOR_LIGHT1_LIGHT].setBrightness(0.0f);
-						lights[NOT_LIGHT1_LIGHT].setBrightness(0.0f);
-						if ((input1a = (high1a) || (input1b = (high1b)))){
-							//set output voltage to high (10V)
-							outputs[OUTPUT1_OUTPUT].setVoltage(10.0f);
-							outputs[INVOUTPUT1_OUTPUT].setVoltage(0.0f);
-							//set LED High
-							lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(1.0f);
-							lights[OUTPUT1HIGHRED_LIGHT].setBrightness(0.0f);				
-						}
-						else if((input1a = (low1a) && (input1b = (low1b)))){
-							//set output voltage to 0
-							outputs[OUTPUT1_OUTPUT].setVoltage(0.0f);
-							outputs[INVOUTPUT1_OUTPUT].setVoltage(10.0f);
-							//set LED Low
-							lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(0.0f);
-							lights[OUTPUT1HIGHRED_LIGHT].setBrightness(1.0f);
-						}
-					break;	
-					case 3: //XOR1
-						lights[AND_LIGHT1_LIGHT].setBrightness(0.0f);
-						lights[OR_LIGHT1_LIGHT].setBrightness(0.0f);
-						lights[XOR_LIGHT1_LIGHT].setBrightness(1.0f);
-						lights[NOT_LIGHT1_LIGHT].setBrightness(0.0f);
-						if ((input1a = (low1a) != (input1b = (low1b)))){
-							//set output voltage to high (10V)
-							outputs[OUTPUT1_OUTPUT].setVoltage(10.0f);
-							outputs[INVOUTPUT1_OUTPUT].setVoltage(0.0f);
-							//set LED High
-							lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(1.0f);
-							lights[OUTPUT1HIGHRED_LIGHT].setBrightness(0.0f);			
-						}
-						else if((input1a = (high1a) == (input1b = (high1b)))){
-							//set output voltage to 0
-							outputs[OUTPUT1_OUTPUT].setVoltage(0.0f);
-							outputs[INVOUTPUT1_OUTPUT].setVoltage(10.0f);
-							//set LED Low
-							lights[OUTPUT1HIGHGREEN_LIGHT].setBrightness(0.0f);
-							lights[OUTPUT1HIGHRED_LIGHT].setBrightness(1.0f);
-						}
-					break;		
-				}
-			}	
-		}
-
-//Logic Gate 2
-		if (!(inputs[INPUT2A_INPUT].isConnected())){
-			//set all lights off
-			lights[AND_LIGHT2_LIGHT].setBrightness(0.0f);
-			lights[OR_LIGHT2_LIGHT].setBrightness(0.0f);
-			lights[XOR_LIGHT2_LIGHT].setBrightness(0.0f);
-			lights[NOT_LIGHT2_LIGHT].setBrightness(0.0f);
-				//set output voltage to 0
-				outputs[OUTPUT2_OUTPUT].setVoltage(0.0f);
-				outputs[INVOUTPUT2_OUTPUT].setVoltage(0.0f);
-				//set LED Low
-				lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(0.0f);
-				lights[OUTPUT2HIGHRED_LIGHT].setBrightness(0.0f);		
-		}
-		else{
-			if(!inputs[INPUT2B_INPUT].isConnected()){ //NOT
-			//set NOT light active
-			lights[AND_LIGHT2_LIGHT].setBrightness(0.0f);
-			lights[OR_LIGHT2_LIGHT].setBrightness(0.0f);
-			lights[XOR_LIGHT2_LIGHT].setBrightness(0.0f);
-			lights[NOT_LIGHT2_LIGHT].setBrightness(1.0f);
-			if ((input2a = low2a)){
-				//set output voltage to high (10V)
-				outputs[OUTPUT2_OUTPUT].setVoltage(10.0f);
-				outputs[INVOUTPUT2_OUTPUT].setVoltage(0.0f);
-				//set LED High
-				lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(1.0f);
-				lights[OUTPUT2HIGHRED_LIGHT].setBrightness(0.0f);
-			}
-			else if((input2a = high2a)){
-				//set output voltage to 0
-				outputs[OUTPUT2_OUTPUT].setVoltage(0.0f);
-				outputs[INVOUTPUT2_OUTPUT].setVoltage(10.0f);
-				//set LED Low
-				lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(0.0f);
-				lights[OUTPUT2HIGHRED_LIGHT].setBrightness(1.0f);
-			}
-			}
-			else{
-				switch(modeB){
-					case 1: //AND2
-						lights[AND_LIGHT2_LIGHT].setBrightness(1.0f);
-						lights[OR_LIGHT2_LIGHT].setBrightness(0.0f);
-						lights[XOR_LIGHT2_LIGHT].setBrightness(0.0f);
-						lights[NOT_LIGHT2_LIGHT].setBrightness(0.0f);
-						if ((input2a = high2a) && (input2b = high2b)){
-							//set output voltage to high (10V)
-							outputs[OUTPUT2_OUTPUT].setVoltage(10.0f);
-							outputs[INVOUTPUT2_OUTPUT].setVoltage(0.0f);
-							//set LED High
-							lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(1.0f);
-							lights[OUTPUT2HIGHRED_LIGHT].setBrightness(0.0f);
-						}
-						else if ((input2a = low2a) || (input2b = low2b)){
-							//set output voltage to 0
-							outputs[OUTPUT2_OUTPUT].setVoltage(0.0f);
-							outputs[INVOUTPUT2_OUTPUT].setVoltage(10.0f);
-							//set LED Low
-							lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(0.0f);
-							lights[OUTPUT2HIGHRED_LIGHT].setBrightness(1.0f);
-						}
-					break;
-					case 2: //OR2
-						lights[AND_LIGHT2_LIGHT].setBrightness(0.0f);
-						lights[OR_LIGHT2_LIGHT].setBrightness(1.0f);
-						lights[XOR_LIGHT2_LIGHT].setBrightness(0.0f);
-						lights[NOT_LIGHT2_LIGHT].setBrightness(0.0f);
-						if ((input2a = (high2a) || (input2b = (high2b)))){
-							//set output voltage to high (10V)
-							outputs[OUTPUT2_OUTPUT].setVoltage(10.0f);
-							outputs[INVOUTPUT2_OUTPUT].setVoltage(0.0f);
-							//set LED High
-							lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(1.0f);
-							lights[OUTPUT2HIGHRED_LIGHT].setBrightness(0.0f);				
-						}
-						else if((input2a = (low2a) && (input2b = (low2b)))){
-							//set output voltage to 0
-							outputs[OUTPUT2_OUTPUT].setVoltage(0.0f);
-							outputs[INVOUTPUT2_OUTPUT].setVoltage(10.0f);
-							//set LED Low
-							lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(0.0f);
-							lights[OUTPUT2HIGHRED_LIGHT].setBrightness(1.0f);
-						}
-					break;
-					case 3: //XOR2
-						lights[AND_LIGHT2_LIGHT].setBrightness(0.0f);
-						lights[OR_LIGHT2_LIGHT].setBrightness(0.0f);
-						lights[XOR_LIGHT2_LIGHT].setBrightness(1.0f);
-						lights[NOT_LIGHT2_LIGHT].setBrightness(0.0f);
-						if ((input2a = high2a) != (input2b = high2b)){
-							//set output voltage to high (10V)
-							outputs[OUTPUT2_OUTPUT].setVoltage(10.0f);
-							outputs[INVOUTPUT2_OUTPUT].setVoltage(0.0f);
-							//set LED High
-							lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(1.0f);
-							lights[OUTPUT2HIGHRED_LIGHT].setBrightness(0.0f);
-						}
-						else if ((input2a = low2a) == (input2b = low2b)){
-							//set output voltage to 0
-							outputs[OUTPUT2_OUTPUT].setVoltage(0.0f);
-							outputs[INVOUTPUT2_OUTPUT].setVoltage(10.0f);
-							//set LED Low
-							lights[OUTPUT2HIGHGREEN_LIGHT].setBrightness(0.0f);
-							lights[OUTPUT2HIGHRED_LIGHT].setBrightness(1.0f);
-						}
-					break;
-				}		
-			}			
-		}
-
+		processUnit((int) params[MODE_SWITCH1].getValue(), INPUT1A_INPUT, INPUT1B_INPUT,
+		            OUTPUT1_OUTPUT, INVOUTPUT1_OUTPUT, OUTPUT1HIGHGREEN_LIGHT, AND_LIGHT1_LIGHT);
+		processUnit((int) params[MODE_SWITCH2].getValue(), INPUT2A_INPUT, INPUT2B_INPUT,
+		            OUTPUT2_OUTPUT, INVOUTPUT2_OUTPUT, OUTPUT2HIGHGREEN_LIGHT, AND_LIGHT2_LIGHT);
 	}
 };
 

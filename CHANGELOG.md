@@ -1,0 +1,24 @@
+# Changelog
+
+## Unreleased
+
+- New: APC555, a stepped tone generator.
+- New panel colours for all modules.
+- Logician: 5 V gates now count as high.
+- Logician: both gates now behave the same; mode and light tooltips.
+- Track and Field: modules no longer interfere with each other.
+- Track and Field: each unit has its own noise, within ±5 V.
+- Track and Field: Output B label fixed; light shows negative voltages; held values saved with the patch.
+
+## 2.2.0 (October 2022)
+
+- New: Track and Field.
+
+## 2.1.x (September 2022)
+
+- New: Logician.
+- Buff Mix fix and cosmetic updates.
+
+## 2.0.0 (September 2022)
+
+- First release: Buff Mix and Buff Mult.

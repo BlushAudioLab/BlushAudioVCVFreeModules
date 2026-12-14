@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="12.2mm" height="12.2mm" viewBox="0 0 12.2 12.2">
+<defs><radialGradient id="cap" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdbd5"/></radialGradient></defs>
+<circle cx="6.1" cy="6.1" r="6.1" fill="#bdbcb6"/>
+<circle cx="6.1" cy="6.1" r="5.246" fill="url(#cap)" stroke="#a9a8a2" stroke-width="0.152"/>
+</svg>
