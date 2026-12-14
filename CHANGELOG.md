@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1 (December 2026)
+
+- Back to the blue and orange panels; APC555 now matches.
+
 ## 2.3.0 (December 2026)
 
 - New: APC555, a stepped tone generator.

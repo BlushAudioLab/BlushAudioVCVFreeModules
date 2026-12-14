@@ -19,9 +19,9 @@ from PIL import Image, ImageFilter, ImageOps
 shots, bgdir = sys.argv[1], sys.argv[2]
 PH, M = 960, 90
 ZOOM = 1.2  # how far to zoom into each background photo
-pairs = [("APC555", "apc555", "zv_XZWGdCws"), ("Logician", "logician", "1A4jtwXj3Ec"),
+pairs = [("APC555", "apc555", "8aTdXGeFw0E"), ("Logician", "logician", "1A4jtwXj3Ec"),
          ("TrackAndField", "trackandfield", "F1tIaQS_BBA"), ("BuffMix", "buffmix", "UYvIlvif1nU"),
-         ("BuffMult", "buffmult", "8aTdXGeFw0E")]
+         ("BuffMult", "buffmult", "zv_XZWGdCws")]
 for slug, out, pid in pairs:
     m = Image.open(f"{shots}/{slug}.png").convert("RGBA")
     m = m.resize((round(m.width * PH / m.height), PH), Image.LANCZOS)
