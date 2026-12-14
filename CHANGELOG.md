@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.3.0 (December 2026)
 
 - New: APC555, a stepped tone generator.
 - New panel colours for all modules.
