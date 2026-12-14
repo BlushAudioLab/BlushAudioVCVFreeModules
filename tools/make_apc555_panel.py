@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Generate res/StepTone.svg (10 HP) in the Blush panel style, plus the
+"""Generate res/APC555.svg (10 HP) in the Blush panel style, plus the
 cream-cap knob artwork (res/BlushKnob*.svg).
 
 Text is converted to paths, because Rack does not render SVG <text>.
 Needs fontTools (pip install fonttools) and the Excluded font used on all
 Blush panels (not in this repo; pass its path).
 
-    python3 tools/make_steptone_panel.py /path/to/Excluded.ttf
+    python3 tools/make_apc555_panel.py /path/to/Excluded.ttf
 
-Widget positions must match src/StepTone.cpp.
+Widget positions must match src/APC555.cpp.
 """
 import math
 import re
@@ -24,7 +24,7 @@ GREY = "#1c1c1a"      # website dark-mode plate
 PAPER = "#f2f1ed"     # website off-white
 W, H = 50.8, 128.5    # 10 HP
 
-NAME = "STEP TONE"    # working title
+NAME = "APC555"
 SUBTITLE = "STEPPED TONE GENERATOR"
 
 font = TTFont(sys.argv[1])
@@ -119,8 +119,8 @@ parts.append(f'<path fill="{PAPER}" transform="translate({dx:.3f},0.6)" d="{m.gr
 svg = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" '
        f'viewBox="0 0 {W} {H}">\n' + "\n".join(parts) + "\n</svg>\n")
-(ROOT / "res" / "StepTone.svg").write_text(svg)
-print("wrote res/StepTone.svg")
+(ROOT / "res" / "APC555.svg").write_text(svg)
+print("wrote res/APC555.svg")
 
 
 # Cream-cap knobs: a static base (_bg) and a rotating pointer, same size.

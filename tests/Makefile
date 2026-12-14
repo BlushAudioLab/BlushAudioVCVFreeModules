@@ -2,10 +2,10 @@
 CXX ?= c++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
 
-test_steptone: test_steptone.cpp ../src/dsp/StepToneCore.hpp
-	$(CXX) $(CXXFLAGS) -o $@ test_steptone.cpp
+test_apc555: test_apc555.cpp ../src/dsp/APC555Core.hpp
+	$(CXX) $(CXXFLAGS) -o $@ test_apc555.cpp
 	./$@
 
 .PHONY: clean
 clean:
-	rm -f test_steptone
+	rm -f test_apc555

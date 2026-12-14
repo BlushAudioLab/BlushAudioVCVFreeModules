@@ -26,7 +26,7 @@
 
 namespace blush {
 
-struct StepToneCore {
+struct APC555Core {
 	enum Output { SQR = 0, PULSE, XOR, CAP, NUM_OUTPUTS };
 
 	struct Params {

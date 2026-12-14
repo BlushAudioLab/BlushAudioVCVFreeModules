@@ -5,4 +5,4 @@
 /plugin.dll
 .DS_Store
 /.vscode
-tests/test_steptone
+tests/test_apc555

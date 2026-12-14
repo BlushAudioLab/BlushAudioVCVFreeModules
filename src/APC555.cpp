@@ -1,8 +1,8 @@
-// Step Tone (working title): a stepped tone generator after Forrest Mims's
+// APC555: a stepped tone generator after Forrest Mims's
 // 1980 two-555 circuit, popularly known as the "Atari Punk Console".
 // Band-limited, 1 V/oct on the astable, held or edge triggering, polyphonic.
 #include "plugin.hpp"
-#include "dsp/StepToneCore.hpp"
+#include "dsp/APC555Core.hpp"
 
 namespace {
 
@@ -17,7 +17,7 @@ inline float widthRatio(float x) { return RATIO_MIN * std::pow(RATIO_RANGE, x); 
 
 } // namespace
 
-struct StepTone : Module {
+struct APC555 : Module {
 	enum ParamId {
 		PITCH_PARAM,
 		WIDTH_PARAM,
@@ -48,7 +48,7 @@ struct StepTone : Module {
 	};
 
 	static constexpr int MAX_CH = 16;
-	blush::StepToneCore core[MAX_CH];
+	blush::APC555Core core[MAX_CH];
 	dsp::MinBlepGenerator<16, 16, float> blep[MAX_CH][4];
 	dsp::SchmittTrigger syncTrigger[MAX_CH];
 	dsp::SchmittTrigger extTrigger[MAX_CH];
@@ -83,7 +83,7 @@ struct StepTone : Module {
 		}
 	};
 
-	StepTone() {
+	APC555() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		configParam(PITCH_PARAM, -6.f, 4.f, -1.f, "Pitch", " Hz", 2.f, dsp::FREQ_C4);
 		configParam<WidthQuantity>(WIDTH_PARAM, 0.f, 1.f, 0.5f, "Width");
@@ -144,7 +144,7 @@ struct StepTone : Module {
 			float freq = clamp(dsp::FREQ_C4 * dsp::exp2_taylor5(clamp(pitch, -10.f, 10.f)), 0.05f, maxFreq);
 			float x = clamp(widthKnob + 0.1f * widthAmt * inputs[WIDTH_CV_INPUT].getPolyVoltage(c), 0.f, 1.f);
 
-			blush::StepToneCore::Params p;
+			blush::APC555Core::Params p;
 			p.period = (1.0 / freq) * (1.0 + driftAmount * driftA[c]);
 			double mono = ratioMode ? widthRatio(x) / freq : widthMs(x) * 1e-3;
 			p.monoTime = std::max(mono * (1.0 + driftAmount * driftM[c]), 10e-6);
@@ -187,7 +187,7 @@ struct StepTone : Module {
 	}
 };
 
-// Cream-cap knobs (artwork from tools/make_steptone_panel.py)
+// Cream-cap knobs (artwork from tools/make_apc555_panel.py)
 struct BlushKnobLarge : RoundKnob {
 	BlushKnobLarge() {
 		setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobLarge.svg")));
@@ -202,42 +202,42 @@ struct BlushKnobSmall : RoundKnob {
 	}
 };
 
-struct StepToneWidget : ModuleWidget {
-	StepToneWidget(StepTone* module) {
+struct APC555Widget : ModuleWidget {
+	APC555Widget(APC555* module) {
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/StepTone.svg")));
+		setPanel(createPanel(asset::plugin(pluginInstance, "res/APC555.svg")));
 
 		addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
 		addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
 		addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 		addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-		// Positions in mm; keep in step with tools/make_steptone_panel.py
-		addParam(createParamCentered<BlushKnobLarge>(mm2px(Vec(13.0, 30.0)), module, StepTone::PITCH_PARAM));
-		addParam(createParamCentered<BlushKnobLarge>(mm2px(Vec(37.8, 30.0)), module, StepTone::WIDTH_PARAM));
-		addParam(createParamCentered<BlushKnobSmall>(mm2px(Vec(7.5, 47.0)), module, StepTone::PITCH_CV_PARAM));
-		addParam(createParamCentered<BlushKnobSmall>(mm2px(Vec(32.3, 47.0)), module, StepTone::WIDTH_CV_PARAM));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(18.5, 47.0)), module, StepTone::PITCH_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(43.3, 47.0)), module, StepTone::WIDTH_CV_INPUT));
+		// Positions in mm; keep in step with tools/make_apc555_panel.py
+		addParam(createParamCentered<BlushKnobLarge>(mm2px(Vec(13.0, 30.0)), module, APC555::PITCH_PARAM));
+		addParam(createParamCentered<BlushKnobLarge>(mm2px(Vec(37.8, 30.0)), module, APC555::WIDTH_PARAM));
+		addParam(createParamCentered<BlushKnobSmall>(mm2px(Vec(7.5, 47.0)), module, APC555::PITCH_CV_PARAM));
+		addParam(createParamCentered<BlushKnobSmall>(mm2px(Vec(32.3, 47.0)), module, APC555::WIDTH_CV_PARAM));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(18.5, 47.0)), module, APC555::PITCH_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(43.3, 47.0)), module, APC555::WIDTH_CV_INPUT));
 
-		addParam(createParamCentered<CKSS>(mm2px(Vec(13.0, 64.0)), module, StepTone::TRIG_MODE_PARAM));
-		addParam(createParamCentered<CKSS>(mm2px(Vec(37.8, 64.0)), module, StepTone::TRACK_PARAM));
+		addParam(createParamCentered<CKSS>(mm2px(Vec(13.0, 64.0)), module, APC555::TRIG_MODE_PARAM));
+		addParam(createParamCentered<CKSS>(mm2px(Vec(37.8, 64.0)), module, APC555::TRACK_PARAM));
 
 		for (int i = 0; i < 4; i++)
-			addChild(createLightCentered<SmallLight<RedLight>>(mm2px(Vec(14.0 + 7.6 * i, 80.0)), module, StepTone::DIVIDE_LIGHT + i));
+			addChild(createLightCentered<SmallLight<RedLight>>(mm2px(Vec(14.0 + 7.6 * i, 80.0)), module, APC555::DIVIDE_LIGHT + i));
 
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(10.0, 95.0)), module, StepTone::VOCT_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(25.4, 95.0)), module, StepTone::SYNC_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(40.8, 95.0)), module, StepTone::TRIG_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(10.0, 95.0)), module, APC555::VOCT_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(25.4, 95.0)), module, APC555::SYNC_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(40.8, 95.0)), module, APC555::TRIG_INPUT));
 
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(7.6, 110.5)), module, StepTone::SQR_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(19.5, 110.5)), module, StepTone::PULSE_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.3, 110.5)), module, StepTone::XOR_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(43.2, 110.5)), module, StepTone::CAP_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(7.6, 110.5)), module, APC555::SQR_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(19.5, 110.5)), module, APC555::PULSE_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(31.3, 110.5)), module, APC555::XOR_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(43.2, 110.5)), module, APC555::CAP_OUTPUT));
 	}
 
 	void appendContextMenu(Menu* menu) override {
-		StepTone* module = getModule<StepTone>();
+		APC555* module = getModule<APC555>();
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createIndexSubmenuItem("Analogue drift", {"Off", "Subtle", "Wobbly"},
 			[=]() {
@@ -251,4 +251,4 @@ struct StepToneWidget : ModuleWidget {
 	}
 };
 
-Model* modelStepTone = createModel<StepTone, StepToneWidget>("StepTone");
+Model* modelAPC555 = createModel<APC555, APC555Widget>("APC555");

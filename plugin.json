@@ -49,8 +49,8 @@
       ]
     },
     {
-      "slug": "StepTone",
-      "name": "Step Tone",
+      "slug": "APC555",
+      "name": "APC555",
       "description": "Stepped tone generator after Forrest Mims's two-555 circuit, with 1V/oct, held or edge triggering and a divide readout",
       "tags": [
         "Oscillator",
