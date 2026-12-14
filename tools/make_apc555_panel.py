@@ -20,8 +20,9 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-GREY = "#1c1c1a"      # website dark-mode plate
-PAPER = "#f2f1ed"     # website off-white
+BLUE = "#00659b"      # plate
+PAPER = "#ffffff"     # text and graphics
+ORANGE = "#ff7522"    # stripes and knob pointers
 W, H = 50.8, 128.5    # 10 HP
 
 NAME = "APC555"
@@ -64,9 +65,9 @@ def tile(x, y, s=8.5, r=1.35):
 
 
 # Background and the two stripes (as on the other Blush panels)
-parts.append(f'<rect fill="{GREY}" x="0" y="0" width="{W}" height="{H}"/>')
+parts.append(f'<rect fill="{BLUE}" x="0" y="0" width="{W}" height="{H}"/>')
 for sy in (2.118, 125.718):
-    parts.append(f'<rect fill="{PAPER}" x="0.118" y="{sy}" width="{W - 0.236}" height="0.608"/>')
+    parts.append(f'<rect fill="{ORANGE}" x="0.118" y="{sy}" width="{W - 0.236}" height="0.608"/>')
 
 label(NAME, W / 2, 10.0, 3.53)
 label(SUBTITLE, W / 2, 14.2, 1.55)
@@ -137,7 +138,7 @@ def write_knob(name, d):
           '</svg>\n')
     fg = (head +
           f'<rect x="{r - r * 0.055:.3f}" y="{r - r * 0.98:.3f}" width="{r * 0.11:.3f}" '
-          f'height="{r * 0.5:.3f}" rx="{r * 0.05:.3f}" fill="{GREY}"/>\n</svg>\n')
+          f'height="{r * 0.5:.3f}" rx="{r * 0.05:.3f}" fill="{ORANGE}"/>\n</svg>\n')
     (ROOT / "res" / f"{name}_bg.svg").write_text(bg)
     (ROOT / "res" / f"{name}.svg").write_text(fg)
     print(f"wrote res/{name}.svg and res/{name}_bg.svg")
