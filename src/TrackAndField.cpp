@@ -1,5 +1,4 @@
 #include "plugin.hpp"
-#include "TrackAndField.hpp"
 
 struct TrackAndField : Module {
 	enum ParamId {
@@ -25,117 +24,61 @@ struct TrackAndField : Module {
 		LIGHTS_LEN
 	};
 
+	// Per-instance state (was global, so instances disturbed each other)
+	dsp::SchmittTrigger trigger[2];
+	float held[2] = {};
+
 	TrackAndField() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
-		configParam(MODE_SWITCHA, 0.0f,1.0f,0.0f,"Mode A","",0.0f,1.0f,1.0f);
-		configParam(MODE_SWITCHB, 0.0f,1.0f,0.0f,"Mode B","",0.0f,1.0f,1.0f);
-		configInput(SAMPLE_INPUTA, "Sample A");
+		const std::vector<std::string> modes = {"Sample & hold", "Track & hold"};
+		configSwitch(MODE_SWITCHA, 0.f, 1.f, 0.f, "Mode A", modes);
+		configSwitch(MODE_SWITCHB, 0.f, 1.f, 0.f, "Mode B", modes);
+		configInput(SAMPLE_INPUTA, "Sample A (unpatched: internal noise)");
 		configInput(TRIGGER_INPUTA, "Trigger A");
-		configInput(SAMPLE_INPUTB, "Sample B");
+		configInput(SAMPLE_INPUTB, "Sample B (unpatched: internal noise)");
 		configInput(TRIGGER_INPUTB, "Trigger B");
 		configLight(STATUS_LIGHTA, "Status A");
 		configLight(STATUS_LIGHTB, "Status B");
 		configOutput(TF_OUTPUTA, "Output A");
-		configOutput(TF_OUTPUTA, "Output B");
+		configOutput(TF_OUTPUTB, "Output B");
+	}
+
+	void processUnit(int u, int mode, int sampleIn, int trigIn, int out, int light) {
+		bool sampleConnected = inputs[sampleIn].isConnected();
+		// Same trigger for both modes: S&H on the rising edge, T&H while high
+		bool rising = trigger[u].process(inputs[trigIn].getVoltage(), 0.f, 1.f);
+		bool take = (mode == 0) ? rising : trigger[u].isHigh();
+
+		if (!sampleConnected && !inputs[trigIn].isConnected()) {
+			held[u] = 0.f;
+		}
+		else if (take) {
+			// Internal white noise (independent per unit, -5..+5 V) if no sample input
+			held[u] = sampleConnected ? inputs[sampleIn].getVoltage()
+			                          : random::uniform() * 10.f - 5.f;
+		}
+		outputs[out].setVoltage(held[u]);
+		// Brightness follows the size of the voltage, positive or negative
+		lights[light].setBrightness(clamp(std::fabs(held[u]) / 5.f, 0.f, 1.f));
 	}
 
 	void process(const ProcessArgs& args) override {
+		processUnit(0, (int) params[MODE_SWITCHA].getValue(), SAMPLE_INPUTA, TRIGGER_INPUTA, TF_OUTPUTA, STATUS_LIGHTA);
+		processUnit(1, (int) params[MODE_SWITCHB].getValue(), SAMPLE_INPUTB, TRIGGER_INPUTB, TF_OUTPUTB, STATUS_LIGHTB);
+	}
 
-		sampleInputA = inputs[SAMPLE_INPUTA].getVoltage();
-		triggerInputA = inputs[TRIGGER_INPUTA].getVoltage();
-		sampleInputB = inputs[SAMPLE_INPUTB].getVoltage();
-		triggerInputB = inputs[TRIGGER_INPUTB].getVoltage();
-		
-		modeA = params[MODE_SWITCHA].getValue() + 1;
-		modeB = params[MODE_SWITCHB].getValue() + 1;
+	// Keep the held values when the patch is saved and reopened
+	json_t* dataToJson() override {
+		json_t* root = json_object();
+		json_object_set_new(root, "heldA", json_real(held[0]));
+		json_object_set_new(root, "heldB", json_real(held[1]));
+		return root;
+	}
 
-		white = random::normal();
-		const float gain = 5.f / std::sqrt(2.f);
-		
-		//T&F Unit 1
-		switch (modeA){
-			case 1: //sample and hold
-				//regular old sample and hold functionality
-				if ((inputs[SAMPLE_INPUTA].isConnected()) && (schmittTriggerA.process(triggerInputA))){
-					outputs[TF_OUTPUTA].setVoltage(sampleInputA);
-					lights[STATUS_LIGHTA].setBrightness(sampleInputA);
-				}
-				//use internal white noise source if no sample input is connected
-				if (!(inputs[SAMPLE_INPUTA].isConnected()) && (schmittTriggerA.process(triggerInputA))){
-					outputs[TF_OUTPUTA].setVoltage(white * gain);
-					lights[STATUS_LIGHTA].setBrightness(white * gain);
-				}
-				//set everything to 0 if nothing is connected
-				else if(!(inputs[SAMPLE_INPUTA].isConnected()) && (!(inputs[TRIGGER_INPUTA].isConnected()))){
-					outputs[TF_OUTPUTA].setVoltage(0);
-					lights[STATUS_LIGHTA].setBrightness(0);
-				}
-			break;
-			case 2: //track and hold
-				//regular old track and hold functionality
-				if((inputs[SAMPLE_INPUTA].isConnected()) && (triggerInputA > threshold)){
-				
-					outputs[TF_OUTPUTA].setVoltage(sampleInputA);
-					lights[STATUS_LIGHTA].setBrightness(sampleInputA);
-
-				}
-				//use internal white noise source if no sample input is connected
-				else if(!(inputs[SAMPLE_INPUTA].isConnected()) && (triggerInputA > threshold)){
-				
-					outputs[TF_OUTPUTA].setVoltage(white * gain);
-					lights[STATUS_LIGHTA].setBrightness(white * gain);
-
-				}
-				//set everything to 0 if nothing is connected
-				else if(!(inputs[SAMPLE_INPUTA].isConnected()) && (!(inputs[TRIGGER_INPUTA].isConnected()))){
-					outputs[TF_OUTPUTA].setVoltage(0);
-					lights[STATUS_LIGHTA].setBrightness(0);
-				}
-			break;
-		}
-		//T&F Unit 2
-		switch (modeB){
-			case 1: // sample and hold
-				//regular old sample and hold functionality
-				if ((inputs[SAMPLE_INPUTB].isConnected()) && (schmittTriggerB.process(triggerInputB))){
-					outputs[TF_OUTPUTB].setVoltage(sampleInputB);
-					lights[STATUS_LIGHTB].setBrightness(sampleInputB);
-				}
-				//use internal white noise source if no sample input is connected
-				if (!(inputs[SAMPLE_INPUTB].isConnected()) && (schmittTriggerB.process(triggerInputB))){
-					outputs[TF_OUTPUTB].setVoltage(white * gain);
-					lights[STATUS_LIGHTB].setBrightness(white * gain);
-				}
-				//set everything to 0 if nothing is connected
-				else if(!(inputs[SAMPLE_INPUTB].isConnected()) && (!(inputs[TRIGGER_INPUTB].isConnected()))){
-					outputs[TF_OUTPUTB].setVoltage(0);
-					lights[STATUS_LIGHTB].setBrightness(0);
-				}
-			break;
-			case 2: //track and hold
-				//regular old track and hold functionality
-				if((inputs[SAMPLE_INPUTB].isConnected()) && (triggerInputB > threshold)){
-				
-					outputs[TF_OUTPUTB].setVoltage(sampleInputB);
-					lights[STATUS_LIGHTB].setBrightness(sampleInputB);
-
-				}
-				//use internal white noise source if no sample input is connected
-				else if(!(inputs[SAMPLE_INPUTB].isConnected()) && (triggerInputB > threshold)){
-				
-					outputs[TF_OUTPUTB].setVoltage(white * gain);
-					lights[STATUS_LIGHTB].setBrightness(white * gain);
-
-				}
-				//set everything to 0 if nothing is connected
-				else if(!(inputs[SAMPLE_INPUTB].isConnected()) && (!(inputs[TRIGGER_INPUTB].isConnected()))){
-					outputs[TF_OUTPUTB].setVoltage(0);
-					lights[STATUS_LIGHTB].setBrightness(0);
-				}
-			break;
-		}
-
-	}		
+	void dataFromJson(json_t* root) override {
+		if (json_t* a = json_object_get(root, "heldA")) held[0] = json_number_value(a);
+		if (json_t* b = json_object_get(root, "heldB")) held[1] = json_number_value(b);
+	}
 };
 
 struct ModeSwitchA : app::SvgSwitch {
