@@ -18,6 +18,7 @@ import sys
 from PIL import Image, ImageFilter, ImageOps
 shots, bgdir = sys.argv[1], sys.argv[2]
 PH, M = 960, 90
+ZOOM = 1.2  # how far to zoom into each background photo
 pairs = [("APC555", "apc555", "zv_XZWGdCws"), ("Logician", "logician", "1A4jtwXj3Ec"),
          ("TrackAndField", "trackandfield", "F1tIaQS_BBA"), ("BuffMix", "buffmix", "UYvIlvif1nU"),
          ("BuffMult", "buffmult", "8aTdXGeFw0E")]
@@ -26,7 +27,10 @@ for slug, out, pid in pairs:
     m = m.resize((round(m.width * PH / m.height), PH), Image.LANCZOS)
     W, H = m.width + 2 * M, PH + 2 * M
     bg = Image.open(f"{bgdir}/annie-spratt-{pid}-unsplash.jpg").convert("RGB")
-    canvas = ImageOps.fit(bg, (W, H), Image.LANCZOS, centering=(0.5, 0.5)).convert("RGBA")
+    zw, zh = round(W * ZOOM), round(H * ZOOM)
+    big = ImageOps.fit(bg, (zw, zh), Image.LANCZOS, centering=(0.5, 0.5))
+    x0, y0 = (zw - W) // 2, (zh - H) // 2
+    canvas = big.crop((x0, y0, x0 + W, y0 + H)).convert("RGBA")
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); a = Image.new("L", (W, H), 0)
     a.paste(Image.new("L", m.size, 190), (M + 8, M + 14)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(16)))
     canvas = Image.alpha_composite(canvas, sh); canvas.alpha_composite(m, (M, M))
