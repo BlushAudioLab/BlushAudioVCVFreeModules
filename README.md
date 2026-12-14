@@ -8,7 +8,7 @@ A stepped tone generator: an oscillator triggering a one-shot pulse, after Forre
 
 Not affiliated with or endorsed by Atari.
 
-<img src="Screenshots/apc555.png" alt="APC555" width="420">
+<img src="Screenshots/apc555.png" alt="APC555" height="480">
 
 ***
 
@@ -18,7 +18,7 @@ Not affiliated with or endorsed by Atari.
 
 A NOT gate is accessible when only Input A is connected on each gate.
 
-<img src="Screenshots/logician.png" alt="Logician" width="420">
+<img src="Screenshots/logician.png" alt="Logician" height="480">
 
 ***
 
@@ -28,7 +28,7 @@ A NOT gate is accessible when only Input A is connected on each gate.
 
 If no sample source is connected, internal white noise will be used.
 
-<img src="Screenshots/trackandfield.png" alt="Track and Field" width="420">
+<img src="Screenshots/trackandfield.png" alt="Track and Field" height="480">
 
 ***
 
@@ -38,7 +38,7 @@ A clone of the Blush Audio Buff Mixer.
 
 6:1 or 2x 3:1 Unity Mixer - Output 1 is normalled to Output 2.
 
-<img src="Screenshots/buffmix.png" alt="Buff Mix" width="420">
+<img src="Screenshots/buffmix.png" alt="Buff Mix" height="480">
 
 ***
 
@@ -48,4 +48,4 @@ A clone of the Blush Audio Buff Mult.
 
 1:6 or 2x 1:3 Multiple - Input 1 is normalled to Input 2.
 
-<img src="Screenshots/buffmult.png" alt="Buff Mult" width="420">
+<img src="Screenshots/buffmult.png" alt="Buff Mult" height="480">
