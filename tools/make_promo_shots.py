@@ -11,13 +11,17 @@ holds only this plugin:
     Rack -u <dir> -t 4      # writes <dir>/screenshots/BlushAudio/*.png
 
 then:  python3 tools/make_promo_shots.py <dir>/screenshots/BlushAudio <photos dir>
+Files are named <module>-<version>.png (version from plugin.json) so
+GitHub never shows a cached copy: update the README links to match.
 Needs Pillow.
 """
+import json
 import sys
 
 from PIL import Image, ImageFilter, ImageOps
 shots, bgdir = sys.argv[1], sys.argv[2]
 PH, M = 960, 90
+VERSION = json.load(open("plugin.json"))["version"]
 ZOOM = 1.2  # how far to zoom into each background photo
 pairs = [("APC555", "apc555", "8aTdXGeFw0E"), ("Logician", "logician", "1A4jtwXj3Ec"),
          ("TrackAndField", "trackandfield", "F1tIaQS_BBA"), ("BuffMix", "buffmix", "UYvIlvif1nU"),
@@ -34,4 +38,4 @@ for slug, out, pid in pairs:
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); a = Image.new("L", (W, H), 0)
     a.paste(Image.new("L", m.size, 190), (M + 8, M + 14)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(16)))
     canvas = Image.alpha_composite(canvas, sh); canvas.alpha_composite(m, (M, M))
-    canvas.convert("RGB").save(f"Screenshots/{out}.png", optimize=True); print(out, W, H)
+    canvas.convert("RGB").save(f"Screenshots/{out}-{VERSION}.png", optimize=True); print(out, W, H)
