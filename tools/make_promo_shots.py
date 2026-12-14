@@ -26,7 +26,7 @@ def film_bg(w, h, seed):
     pal = PALETTES[seed % len(PALETTES)]
     img = Image.new("RGB", (w, h), tuple(int(c * 0.25) for c in pal[3 if seed % 2 else 0]))
     # Dye blotches at several scales, screened together
-    for scale, count, blur in ((0.5, 10, 90), (0.25, 40, 45), (0.08, 160, 16)):
+    for scale, count, blur in ((0.5, 10, 60), (0.25, 40, 26), (0.08, 160, 7)):
         layer = Image.new("RGB", (w, h), (0, 0, 0))
         d = ImageDraw.Draw(layer)
         for _ in range(count):
@@ -75,9 +75,17 @@ def film_bg(w, h, seed):
     s = (np.asarray(sc).astype(np.float32)[..., None] - 128) / 128
     a = a + s * 110
     # Soften everything before the grain
-    a = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)
+    a = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)
+    # Haze: bloom plus a soft, uneven milky veil
+    img8 = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    bloom = np.asarray(img8.filter(ImageFilter.GaussianBlur(40))).astype(np.float32)
+    a = 255 - (255 - a) * (255 - 0.45 * bloom) / 255
+    veil = np.asarray(Image.fromarray(rng.uniform(0, 255, (max(h // 64, 2), max(w // 64, 2))).astype(np.uint8))
+                      .resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(30))).astype(np.float32)[..., None] / 255
+    haze = 0.18 + 0.22 * veil
+    a = a * (1 - haze) + np.array([246, 240, 232], np.float32) * haze
     # Grain
-    a += rng.normal(0, 14, (h, w, 1))
+    a += rng.normal(0, 5, (h, w, 1))
     a = np.clip(a, 0, 255).astype(np.uint8)
     return Image.fromarray(a)
 PH, M = 960, 90
