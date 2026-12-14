@@ -22,7 +22,6 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parent.parent
 GREY = "#1c1c1a"      # website dark-mode plate
 PAPER = "#f2f1ed"     # website off-white
-MAUVE = "#c27bb4"     # website logo mauve (dark-mode accent), for the stripes
 W, H = 50.8, 128.5    # 10 HP
 
 NAME = "STEP TONE"    # working title
@@ -67,7 +66,7 @@ def tile(x, y, s=8.5, r=1.35):
 # Background and the two stripes (as on the other Blush panels)
 parts.append(f'<rect fill="{GREY}" x="0" y="0" width="{W}" height="{H}"/>')
 for sy in (2.118, 125.718):
-    parts.append(f'<rect fill="{MAUVE}" x="0.118" y="{sy}" width="{W - 0.236}" height="0.608"/>')
+    parts.append(f'<rect fill="{PAPER}" x="0.118" y="{sy}" width="{W - 0.236}" height="0.608"/>')
 
 label(NAME, W / 2, 10.0, 3.53)
 label(SUBTITLE, W / 2, 14.2, 1.55)
