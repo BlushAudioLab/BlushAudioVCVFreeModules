@@ -187,14 +187,6 @@ struct StepTone : Module {
 	}
 };
 
-// Off-white panel light, to match the panel artwork
-template <typename TBase = GrayModuleLightWidget>
-struct TPaperLight : TBase {
-	TPaperLight() {
-		this->addBaseColor(nvgRGB(0xf2, 0xf1, 0xed));
-	}
-};
-
 // Cream-cap knobs (artwork from tools/make_steptone_panel.py)
 struct BlushKnobLarge : RoundKnob {
 	BlushKnobLarge() {
@@ -232,7 +224,7 @@ struct StepToneWidget : ModuleWidget {
 		addParam(createParamCentered<CKSS>(mm2px(Vec(37.8, 64.0)), module, StepTone::TRACK_PARAM));
 
 		for (int i = 0; i < 4; i++)
-			addChild(createLightCentered<SmallLight<TPaperLight<>>>(mm2px(Vec(14.0 + 7.6 * i, 80.0)), module, StepTone::DIVIDE_LIGHT + i));
+			addChild(createLightCentered<SmallLight<RedLight>>(mm2px(Vec(14.0 + 7.6 * i, 80.0)), module, StepTone::DIVIDE_LIGHT + i));
 
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(10.0, 95.0)), module, StepTone::VOCT_INPUT));
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(25.4, 95.0)), module, StepTone::SYNC_INPUT));
