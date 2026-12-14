@@ -4,15 +4,7 @@ The modules in this repo are licensed under GNU General Public License v3.0
 
 **APC555**
 
-A stepped tone generator: an oscillator triggering a one-shot pulse, after Forrest Mims's 1980 two-555 "Stepped Tone Generator" circuit, popularly known as the Atari Punk Console. Band-limited, polyphonic, and playable in tune.
-
-- **Pitch** with a 1V/oct input, and **Width** for the pulse. Each has a CV input with an amount knob.
-- **Held / Edge:** Held behaves like the original circuit, where the pulse steps down through f/2, f/3, f/4… with flat spots as Width turns. Edge gives a clean pulse of exactly the set width.
-- **Free / Ratio:** in Ratio mode the width follows the pitch, so the step stays the same as you play.
-- **Divide** lights show the current step (1, 2, 3, 4+).
-- **Sync** restarts the oscillator; **Trig** fires the pulse from outside.
-- Outputs: **Sqr** (oscillator), **Pulse** (the stepped tone), **Xor** of the two, and **Cap** (the pulse timer's capacitor voltage).
-- Analogue drift (Off, Subtle, Wobbly) in the right-click menu.
+A stepped tone generator: an oscillator triggering a one-shot pulse, after Forrest Mims's 1980 two-555 'Stepped Tone Generator' circuit, commonly known as the Atari Punk Console.
 
 Not affiliated with or endorsed by Atari.
 
