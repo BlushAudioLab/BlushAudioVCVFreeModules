@@ -1,7 +1,7 @@
 {
   "slug": "BlushAudio",
   "name": "Blush Audio",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "license": "GPL-3.0-or-later",
   "brand": "Blush Audio",
   "author": "Blush Audio",
@@ -18,8 +18,7 @@
       "name": "Buff Mult",
       "description": "A Mult",
       "tags": [
-        "Multiple",
-        "Hardware clone"
+        "Multiple"
       ]
     },
     {
@@ -27,8 +26,7 @@
       "name": "Buff Mix",
       "description": "A Mixer",
       "tags": [
-        "Mixer",
-        "Hardware clone"
+        "Mixer"
       ]
     },
     {
@@ -55,7 +53,6 @@
       "tags": [
         "Oscillator",
         "Synth voice",
-        "Hardware clone",
         "Polyphonic"
       ]
     }

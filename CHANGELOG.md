@@ -1,4 +1,7 @@
 # Changelog
+## 2.3.2 (December 2026)
+
+- Got rid of the hardware clone tags. I don't have anything on ModularGrid to link to. Will put back when I get something sorted on there.
 
 ## 2.3.1 (December 2026)
 
