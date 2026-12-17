@@ -8,7 +8,7 @@ A stepped tone generator: an oscillator triggering a one-shot pulse, after Forre
 
 Not affiliated with or endorsed by Atari.
 
-<img src="Screenshots/apc555-2.3.1.png" alt="APC555" height="480">
+<img src="Screenshots/apc555-2.3.2.png" alt="APC555" height="480">
 
 ***
 
