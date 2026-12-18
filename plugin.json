@@ -55,6 +55,16 @@
         "Synth voice",
         "Polyphonic"
       ]
+    },
+    {
+      "slug": "PLL",
+      "name": "PLL",
+      "description": "Phase-locked loop after the CD4046: three comparators, a resonant loop filter and a x1-16 multiplier",
+      "tags": [
+        "Oscillator",
+        "Polyphonic",
+        "Utility"
+      ]
     }
   ]
 }

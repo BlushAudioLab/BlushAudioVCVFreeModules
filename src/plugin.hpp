@@ -14,3 +14,19 @@ extern Model* modelBuffMix;
 extern Model* modelLogician;
 extern Model* modelTrackAndField;
 extern Model* modelAPC555;
+extern Model* modelPLL;
+
+// Cream-cap knobs (artwork from tools/make_apc555_panel.py), shared by the newer panels
+struct BlushKnobLarge : RoundKnob {
+	BlushKnobLarge() {
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobLarge.svg")));
+		bg->setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobLarge_bg.svg")));
+	}
+};
+
+struct BlushKnobSmall : RoundKnob {
+	BlushKnobSmall() {
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobSmall.svg")));
+		bg->setSvg(Svg::load(asset::plugin(pluginInstance, "res/BlushKnobSmall_bg.svg")));
+	}
+};
