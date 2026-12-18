@@ -96,9 +96,10 @@ label("RATE", COLS[0], 44.6)
 label("RES", COLS[1], 44.6)
 knob_scale(COLS[0], 55.0)
 knob_scale(COLS[1], 55.0)
-label("XOR", COLS[2] + 6.2, 50.6, 1.8, anchor="start")
-label("PFD", COLS[2] + 6.2, 55.6, 1.8, anchor="start")
-label("RS", COLS[2] + 6.2, 60.6, 1.8, anchor="start")
+# CKSSThree is 9.6 mm tall: its positions sit 2.88 mm apart around the centre (y 55).
+# Baselines are 0.63 mm below each position so the cap height is centred on it.
+for name, pos in (("XOR", 52.12), ("PFD", 55.0), ("RS", 57.88)):
+    label(name, COLS[2] + 3.6, pos + 0.63, 1.8, anchor="start")
 label("COMP", COLS[2], 44.6)
 # CV inputs
 for x0, s in ((10.0, "FREQ"), (27.0, "RATE"), (44.1, "RES"), (61.12, "MULT")):
